@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { api } from '@/config/api';
 import { defaultCategory, type Category } from '@/interfaces/Category';
 import axios from 'axios';
 import { ref } from 'vue';
@@ -18,7 +19,7 @@ function handleSubmit() {
         console.log(key + ' : ' + value);
     });
 
-    axios.post('http://127.0.0.1:8000/api/categories', formData)
+    api.post('categories', formData)
     .then(response => {
         console.log(response.status);
         // if(response.status === 201) {
